@@ -1,0 +1,24 @@
+#newsletter,#yl-dialog{box-sizing:border-box;background:#e6f2ef;color:#123947;border:0;border-radius:14px;font:16px/1.5 Arial,sans-serif;text-align:left;letter-spacing:normal}
+#newsletter{width:min(91%,1250px);margin:48px auto;padding:clamp(24px,4vw,54px);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5%;scroll-margin:20px}
+#yl-dialog{width:min(94%,505px);max-height:90dvh;margin:auto;padding:32px;box-shadow:0 22px 90px #001e3370;overflow:auto}
+#yl-dialog::backdrop{background:#061e32a6}
+.yl-news *{box-sizing:border-box}
+.yl-news .yl-kicker{font:bold 11px/1.5 Arial;letter-spacing:1.6px;color:#07645e;text-transform:uppercase;margin:0 26px 12px 0}
+.yl-news h2{font:normal clamp(31px,3vw,43px)/1.09 Georgia;letter-spacing:-.035em;color:#123947;margin:0 0 12px}
+.yl-news p{margin:0 0 12px;color:#294d55;font:16px/1.5 Arial}
+.yl-news form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0;padding:0;background:none}
+.yl-news label{font:bold 14px/1.5 Arial;color:#123947;min-width:0}
+.yl-news label span{font-weight:400}
+.yl-news .yl-all{grid-column:1/-1}
+.yl-news input{width:100%;padding:12px;margin:4px 0 0;border:1px solid #90afa9;background:white;color:#123947;border-radius:6px;font:16px Arial}
+.yl-news button{font:bold 15px Arial;color:white;border:0;border-radius:6px;background:#09645e;padding:15px;cursor:pointer}
+.yl-news button:hover{background:#123947}
+.yl-news a{color:#075953;text-decoration:underline;overflow-wrap:anywhere}
+.yl-news .yl-note{font:14px/1.5 Arial;margin:0}
+.yl-news .yl-close{position:absolute;right:8px;top:8px;background:transparent;color:#123947;font:26px Arial;padding:4px;width:44px;height:44px}
+.yl-news .yl-close:hover{color:white}
+.yl-news .yl-result{margin-top:15px;background:white;padding:14px;border-radius:6px;overflow-wrap:anywhere;font:15px/1.5 Arial}
+.yl-news .yl-result:empty{display:none}
+@media(max-width:760px){#newsletter{display:block}#yl-dialog{padding:24px}.yl-news form{margin-top:18px}.yl-news label{font-size:13px}}
+@media(max-width:390px){.yl-news label{grid-column:1/-1}}
+@media print{#newsletter,#yl-dialog{display:none!important}}

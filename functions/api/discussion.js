@@ -6,6 +6,7 @@ const schema=[
 'CREATE INDEX IF NOT EXISTS visible ON replies(state,topic,created)',
 'CREATE TABLE IF NOT EXISTS limits(bucket TEXT PRIMARY KEY,n INTEGER,expires INTEGER)'
 ]
+const initialized = new WeakSet()
 const hex=b=>Array.from(new Uint8Array(b),n=>n.toString(16).padStart(2,'0')).join('')
 const random=()=>hex(crypto.getRandomValues(new Uint8Array(24)))
 const digest=async s=>hex(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))
@@ -22,7 +23,12 @@ export async function onRequest({request:r,env}){
  if(url.hostname!=='yardlifenj.com')return fail('Open YardLifeNJ.com to join.',403)
  if(r.method!=='GET'&&(r.method!=='POST'||r.headers.get('origin')!==url.origin||r.headers.get('content-type')!=='application/json'))return fail('Invalid request.',403)
  const q=(s,...args)=>args.length?db.prepare(s).bind(...args):db.prepare(s)
- if(!(await q("SELECT name FROM sqlite_master WHERE name='limits'").first()))for(const s of schema)await q(s).run()
+ if(!initialized.has(db)){
+   if(!(await q("SELECT name FROM sqlite_master WHERE name='limits'").first())){
+     for(const s of schema)await q(s).run()
+   }
+   initialized.add(db)
+ }
  const token=(r.headers.get('cookie')||'').split(';').map(s=>s.trim()).find(s=>s.startsWith(cookie+'='))?.split('=')[1]
  const hash=token?await digest(token):null
  const me=hash?await q('SELECT r.id,r.alias,r.moderator FROM sessions s JOIN readers r ON s.reader=r.id WHERE s.token=? AND s.expires>?',hash,now).first():null
